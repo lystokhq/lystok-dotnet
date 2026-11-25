@@ -14,7 +14,7 @@ Create an API key in Lystok → Settings → For developers, and verify your sen
 ```csharp
 using Lystok;
 
-using var lystok = new LystokClient(); // reads LYSTOK_API_KEY
+using var lystok = new LystokClient(Environment.GetEnvironmentVariable("LYSTOK_API_KEY")!);
 
 var email = await lystok.Emails.SendAsync(new SendEmailParams
 {
@@ -26,8 +26,10 @@ var email = await lystok.Emails.SendAsync(new SendEmailParams
 Console.WriteLine(email.Id);
 ```
 
-`new LystokClient("lk_live_…")` takes the key directly. Make one client and keep it: it is safe
-to share between threads. Keys belong on your server: never put one in a browser or a mobile app.
+The client takes the key as its first argument; the library never reads the environment itself,
+so keep the key wherever you like (an environment variable of any name, `appsettings.json`, user
+secrets, Key Vault). Make one client and keep it: it is safe to share between threads. Keys belong
+on your server: never put one in a browser or a mobile app.
 
 ### With ASP.NET Core and `IHttpClientFactory`
 
@@ -35,7 +37,7 @@ to share between threads. Keys belong on your server: never put one in a browser
 builder.Services.AddHttpClient("lystok");
 builder.Services.AddSingleton(sp => new LystokClient(
     sp.GetRequiredService<IHttpClientFactory>().CreateClient("lystok"),
-    builder.Configuration["Lystok:ApiKey"]));
+    builder.Configuration["Lystok:ApiKey"] ?? throw new InvalidOperationException("Set Lystok:ApiKey")));
 ```
 
 ### With a template
@@ -143,7 +145,7 @@ Network errors, timeouts, `429` and `5xx` are tried again twice, waiting a littl
 `CancellationToken` too.
 
 ```csharp
-var lystok = new LystokClient(options: new LystokClientOptions { MaxRetries = 4, Timeout = TimeSpan.FromSeconds(10) });
+var lystok = new LystokClient(apiKey, new LystokClientOptions { MaxRetries = 4, Timeout = TimeSpan.FromSeconds(10) });
 await lystok.Emails.GetAsync(id, cancellationToken);
 ```
 

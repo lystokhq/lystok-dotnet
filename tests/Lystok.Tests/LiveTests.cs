@@ -19,7 +19,7 @@ public sealed class LiveFactAttribute : FactAttribute
 
 public class LiveTests : IDisposable
 {
-    private readonly LystokClient _lystok = new(options: new LystokClientOptions
+    private readonly LystokClient _lystok = new(Environment.GetEnvironmentVariable("LYSTOK_API_KEY")!, new LystokClientOptions
     {
         BaseUrl = Environment.GetEnvironmentVariable("LYSTOK_BASE_URL") ?? "https://api.lystok.com",
     });

@@ -30,7 +30,7 @@ public sealed class LystokClientOptions
 /// <summary>
 /// The Lystok API client. Make one and keep it: it is safe to share between threads.
 /// <code>
-/// using var lystok = new LystokClient(); // reads LYSTOK_API_KEY
+/// using var lystok = new LystokClient(Environment.GetEnvironmentVariable("LYSTOK_API_KEY")!);
 /// var email = await lystok.Emails.SendAsync(new SendEmailParams
 /// {
 ///     From = "Shop &lt;orders@shop.example&gt;",
@@ -55,31 +55,33 @@ public sealed class LystokClient : IDisposable
     private readonly int _maxRetries;
 
     /// <summary>A client with its own connection pool.</summary>
-    /// <param name="apiKey">An API key from Settings → For developers; <c>LYSTOK_API_KEY</c> when not given.</param>
+    /// <param name="apiKey">An API key from Settings → For developers (<c>lk_live_…</c>). Read it from wherever you keep secrets.</param>
     /// <param name="options">Base URL, timeout and retries.</param>
-    public LystokClient(string? apiKey = null, LystokClientOptions? options = null)
+    /// <exception cref="ArgumentException">The key is null or blank.</exception>
+    public LystokClient(string apiKey, LystokClientOptions? options = null)
         : this(new HttpClient(new SocketsHttpHandler { PooledConnectionLifetime = TimeSpan.FromMinutes(5) }) { Timeout = System.Threading.Timeout.InfiniteTimeSpan }, true, apiKey, options)
     {
     }
 
     /// <summary>A client that sends through your <see cref="HttpClient"/>, e.g. one from <c>IHttpClientFactory</c>. It is not disposed with this client.</summary>
     /// <param name="httpClient">The HttpClient to send with.</param>
-    /// <param name="apiKey">An API key from Settings → For developers; <c>LYSTOK_API_KEY</c> when not given.</param>
+    /// <param name="apiKey">An API key from Settings → For developers (<c>lk_live_…</c>). Read it from wherever you keep secrets.</param>
     /// <param name="options">Base URL, timeout and retries.</param>
-    public LystokClient(HttpClient httpClient, string? apiKey = null, LystokClientOptions? options = null)
+    /// <exception cref="ArgumentException">The key is null or blank.</exception>
+    public LystokClient(HttpClient httpClient, string apiKey, LystokClientOptions? options = null)
         : this(httpClient ?? throw new ArgumentNullException(nameof(httpClient)), false, apiKey, options)
     {
     }
 
     private LystokClient(HttpClient http, bool ownsHttp, string? apiKey, LystokClientOptions? options)
     {
-        var key = apiKey ?? Environment.GetEnvironmentVariable("LYSTOK_API_KEY");
-        if (string.IsNullOrEmpty(key))
+        if (string.IsNullOrWhiteSpace(apiKey))
         {
             if (ownsHttp)
                 http.Dispose();
-            throw new ArgumentException("Missing API key: pass it to new LystokClient(\"lk_live_...\") or set LYSTOK_API_KEY", nameof(apiKey));
+            throw new ArgumentException("Missing API key: pass your Lystok API key (lk_live_…) to new LystokClient(apiKey)", nameof(apiKey));
         }
+        var key = apiKey;
         options ??= new LystokClientOptions();
         _http = http;
         _ownsHttp = ownsHttp;

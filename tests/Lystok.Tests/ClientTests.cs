@@ -71,20 +71,12 @@ public class ClientTests
     private static SendEmailParams Email() => new() { From = "a@x.example", To = "b@x.example", Text = "t" };
 
     [Fact]
-    public void NeedsAnApiKey()
+    public void RefusesAnEmptyApiKey()
     {
-        var before = Environment.GetEnvironmentVariable("LYSTOK_API_KEY");
-        try
-        {
-            Environment.SetEnvironmentVariable("LYSTOK_API_KEY", null);
-            Assert.Throws<ArgumentException>(() => new LystokClient());
-            Environment.SetEnvironmentVariable("LYSTOK_API_KEY", "lk_live_from_env");
-            using var lystok = new LystokClient();
-        }
-        finally
-        {
-            Environment.SetEnvironmentVariable("LYSTOK_API_KEY", before);
-        }
+        Assert.Throws<ArgumentException>(() => new LystokClient(null!));
+        Assert.Throws<ArgumentException>(() => new LystokClient(""));
+        Assert.Throws<ArgumentException>(() => new LystokClient("  "));
+        Assert.Throws<ArgumentException>(() => new LystokClient(new HttpClient(), ""));
     }
 
     [Fact]
