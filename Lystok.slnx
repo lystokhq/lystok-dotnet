@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Lystok/Lystok.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Lystok.Tests/Lystok.Tests.csproj" />
+  </Folder>
+</Solution>

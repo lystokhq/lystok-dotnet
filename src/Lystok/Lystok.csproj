@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <RootNamespace>Lystok</RootNamespace>
+
+    <PackageId>Lystok</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Lystok</Authors>
+    <Description>The official .NET library for the Lystok email API: send email, keep contacts in step, check webhooks.</Description>
+    <PackageTags>lystok;email;transactional-email;api;webhooks</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://lystok.com</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/lystokhq/lystok-dotnet</RepositoryUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <InternalsVisibleTo Include="Lystok.Tests" />
+  </ItemGroup>
+
+</Project>
