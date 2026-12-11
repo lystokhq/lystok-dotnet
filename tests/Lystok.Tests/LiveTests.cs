@@ -21,7 +21,7 @@ public class LiveTests : IDisposable
 {
     private readonly LystokClient _lystok = new(Environment.GetEnvironmentVariable("LYSTOK_API_KEY")!, new LystokClientOptions
     {
-        BaseUrl = Environment.GetEnvironmentVariable("LYSTOK_BASE_URL") ?? "https://api.lystok.com",
+        BaseUrl = Environment.GetEnvironmentVariable("LYSTOK_BASE_URL") ?? "https://lystok-api.voloshyn.space",
     });
 
     private static string Sender => Environment.GetEnvironmentVariable("LYSTOK_TEST_FROM")!;

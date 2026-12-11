@@ -15,7 +15,7 @@
     <Description>The official .NET library for the Lystok email API: send email, keep contacts in step, check webhooks.</Description>
     <PackageTags>lystok;email;transactional-email;api;webhooks</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageProjectUrl>https://lystok.com</PackageProjectUrl>
+    <PackageProjectUrl>https://lystok.voloshyn.space</PackageProjectUrl>
     <RepositoryUrl>https://github.com/lystokhq/lystok-dotnet</RepositoryUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>

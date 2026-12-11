@@ -6,7 +6,7 @@ using System.Text.Json.Serialization;
 namespace Lystok;
 
 // Shapes of the Lystok API v1, with the API's own snake_case names. Properties left null are not sent.
-// Reference: https://api.lystok.com/docs
+// Reference: https://lystok-api.voloshyn.space/docs
 
 /// <summary>One email to send: either <c>Subject</c> with <c>Html</c> and/or <c>Text</c>, or a <c>TemplateId</c>.</summary>
 public sealed class SendEmailParams

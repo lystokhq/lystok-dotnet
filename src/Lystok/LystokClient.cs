@@ -14,8 +14,8 @@ namespace Lystok;
 /// <summary>Settings of a <see cref="LystokClient"/>.</summary>
 public sealed class LystokClientOptions
 {
-    /// <summary>Default <c>https://api.lystok.com</c>.</summary>
-    public string BaseUrl { get; set; } = "https://api.lystok.com";
+    /// <summary>Default <c>https://lystok-api.voloshyn.space</c>.</summary>
+    public string BaseUrl { get; set; } = "https://lystok-api.voloshyn.space";
 
     /// <summary>How long one attempt may wait for the API. Default 30 seconds.</summary>
     public TimeSpan Timeout { get; set; } = TimeSpan.FromSeconds(30);

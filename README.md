@@ -1,6 +1,6 @@
 # Lystok for .NET
 
-The official library for the [Lystok](https://lystok.com) email API: send transactional email,
+The official library for the [Lystok](https://lystok.voloshyn.space) email API: send transactional email,
 keep contacts in step and check webhooks. No dependencies beyond .NET itself; .NET 8+.
 
 ```sh
